@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Hero Island 🌿</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <div class="header-top">
+                <h1>Eco-Hero Island 🌿</h1>
+                <button onclick="toggleMusic()" id="music-btn">🎵 Music: Off</button>
+            </div>
+            
+            <div class="stats-bar">
+                <div id="badge-count">🏆 Badges: 0</div>
+                <div class="progress-wrapper">
+                    <span>Island Health:</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="health-bar" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="map-grid">
+            <div class="zone beach" onclick="startQuiz('beach')">
+                <span class="zone-label">The Beach 🏖️</span>
+            </div>
+            <div class="zone forest" onclick="startQuiz('forest')">
+                <span class="zone-label">The Forest 🌲</span>
+            </div>
+            <div class="zone village" onclick="startQuiz('village')">
+                <span class="zone-label">The Village 🏡</span>
+            </div>
+            <div class="zone meadow" onclick="startQuiz('meadow')">
+                <span class="zone-label">The Meadow 🌻</span>
+            </div>
+        </main>
+
+        <footer>
+            <div class="helper-robot">
+                <p id="robot-text"><strong>Eco-Bot:</strong> "The island is grey! Solve the quizzes to bring back the colors!"</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="quiz-overlay" class="overlay">
+        <div class="quiz-card">
+            <h2 id="question-text">Question Loading...</h2>
+            <div id="options-container"></div>
+            <button id="next-btn" style="display:none;" onclick="closeQuiz()">Continue Adventure</button>
+        </div>
+    </div>
+
+    <audio id="sound-bg" src="background-music.mp3.mp3" loop></audio>
+    <audio id="sound-success" src="success.mp3.mp3"></audio>
+    <audio id="sound-error" src="error.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
